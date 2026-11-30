@@ -3,6 +3,23 @@
 ERP untuk produsen furniture (Garindotama Furniture / GTF dan CV Singgasana Benderang Abadi / SBA).
 Next.js (TypeScript) + Tailwind + komponen gaya shadcn/ui hitam-putih, PostgreSQL via Prisma.
 
+## Demo cepat (GitHub Codespaces)
+1. Di GitHub: **Code → Codespaces → Create codespace on main**. Dev Container menyalakan Postgres, membuat `.env`, memasang dependensi, menjalankan migrasi, seed, dan **data demo** otomatis (butuh beberapa menit).
+2. Setelah selesai, jalankan `npm run dev`, lalu buka port 3000 yang diteruskan Codespace.
+3. Masuk dengan salah satu akun (kata sandi semua: `demo12345`):
+
+| Peran | Email |
+|---|---|
+| Direktur | `direktur@demo.test` |
+| Admin | `admin@demo.test` |
+| Marketing | `marketing@demo.test` |
+| Gudang | `gudang@demo.test` |
+| Keuangan | `keuangan@demo.test` |
+| Ketua Produksi Kayu | `ketua.kayu@demo.test` |
+| Ketua Produksi Besi | `ketua.besi@demo.test` |
+
+Data demo (`npm run db:seed:demo`, aman diulang, jangan dipakai di produksi): data GTF dan SBA lengkap (alamat, rekening, penandatangan), 4 bahan baku (satu menipis), 4 produk dengan BOM dan stok awal, 2 pelanggan, dan 2 proyek pesanan (GTF tanpa PPN, SBA PPN 11%). Alur yang bisa didemokan: buat Penawaran → Konfirmasi Order → Invoice per termin → Pembayaran → Kwitansi (PDF), perbarui tahap produksi, QC, kirim, lalu lihat Dashboard dan Laporan. Ganti kata sandi demo lewat `DEMO_PASSWORD` sebelum menjalankan seed demo.
+
 ## Tahap 0 (fondasi) — isi
 - Login (email + kata sandi, sesi cookie bertanda tangan) dan hak akses per peran: Direktur, Admin, Marketing, Gudang, Keuangan (`src/lib/permissions.ts`).
 - Manajemen pengguna (`/pengguna`) untuk Direktur dan Admin.
@@ -53,6 +70,7 @@ docker compose -f docker-compose.dev.yml up -d   # Postgres lokal
 npm install
 npm run db:migrate && npm run db:seed
 npm run dev
+npm run db:seed:demo   # opsional: data dan akun demo
 npm test
 ```
 
